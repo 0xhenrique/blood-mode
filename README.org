@@ -1,0 +1,41 @@
+#+TITLE: blood-mode
+
+GNU Emacs major mode for [[https://blood-lang.org][Blood]].
+
+* Features
+
+- Syntax highlighting
+- Indentation
+- Imenu and navigation
+- Check, lint, build, run and test commands
+- Documentation lookup
+- Eglot support
+
+* Install
+
+Requires Emacs 31.1+, =blood= and Clang 16+. On Guix, you
+also need =lld=.
+
+#+begin_src emacs-lisp
+(use-package blood-mode
+  :load-path "~/path/to/blood-mode"
+  :mode "\\.blood\\'"
+  :hook (blood-mode . eglot-ensure))
+#+end_src
+
+Emacs offers you to install the tree-sitter grammar when you open a =.blood=
+file for the first time.
+
+* Keys
+
+| Key         | Command              |
+|-------------+----------------------|
+| =C-c C-c=   | Check                |
+| =C-c C-l=   | Lint                 |
+| =C-c C-b=   | Build                |
+| =C-c C-r=   | Run                  |
+| =C-c C-t t= | Test at point        |
+| =C-c C-t f= | Test file            |
+| =C-c C-t p= | Test project         |
+| =C-c C-t r= | Replay a failed test |
+| =C-c C-d=   | Show documentation   |
